@@ -1,0 +1,55 @@
+services:
+  banco:
+    image: mysql:8.4
+    container_name: vendaview-banco
+    environment:
+      MYSQL_DATABASE: vendaview
+      MYSQL_USER: vendaview
+      MYSQL_PASSWORD: vendaview123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3307:3306"
+    volumes:
+      - dados_banco:/var/lib/mysql
+      - ./banco/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+
+  auth:
+    build: ./servico_auth
+    container_name: vendaview-auth
+    environment:
+      DB_HOST: banco
+      DB_PORT: 3306
+      DB_USER: vendaview
+      DB_PASSWORD: vendaview123
+      DB_NAME: vendaview
+      JWT_SEGREDO: vendaview-segredo-trabalho-ifba   # o MESMO nos dois serviços
+    ports:
+      - "8001:8000"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+  transacoes:
+    build: ./servico_transacoes
+    container_name: vendaview-transacoes
+    environment:
+      DB_HOST: banco
+      DB_PORT: 3306
+      DB_USER: vendaview
+      DB_PASSWORD: vendaview123
+      DB_NAME: vendaview
+      JWT_SEGREDO: vendaview-segredo-trabalho-ifba   # o MESMO nos dois serviços
+    ports:
+      - "8002:8000"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  dados_banco:
