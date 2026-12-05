@@ -29,6 +29,7 @@ class _CadastroScreenState extends State<CadastroScreen> {
     _lojaController.dispose();
     _emailController.dispose();
     _senhaController.dispose();
+    _confirmarController.dispose();
     super.dispose();
   }
 
@@ -39,6 +40,7 @@ class _CadastroScreenState extends State<CadastroScreen> {
     if (valor != _senhaController.text) {
       return 'As senhas não são iguais';
     }
+    return null;
   }
 
   Future<void> _cadastrar() async {
@@ -52,19 +54,30 @@ class _CadastroScreenState extends State<CadastroScreen> {
     });
 
     final email = _emailController.text.trim();
-    final sucesso = await _authService.cadastrar(
-      nome: _nomeController.text.trim(),
-      loja: _lojaController.text.trim(),
-      email: email,
-      senha: _senhaController.text,
-    );
+    bool sucesso;
+    String? mensagemErro;
+    try {
+      sucesso = await _authService.cadastrar(
+        nome: _nomeController.text.trim(),
+        loja: _lojaController.text.trim(),
+        email: email,
+        senha: _senhaController.text,
+      );
+      if (!sucesso) {
+        mensagemErro = 'Este e-mail já tem cadastro. Volte e entre com ele, ou use outro e-mail.';
+      }
+    } catch (_) {
+      sucesso = false;
+      mensagemErro = 'Não foi possível falar com o servidor. Tente novamente.';
+    }
+
     if (!mounted) return;
     if (sucesso) {
       Navigator.of(context).pop(email);
     } else {
       setState(() {
         _carregando = false;
-        _erro = 'Este e-mail já tem vadastro. Volte e entre com ele, ou use outro e-mail.';
+        _erro = mensagemErro;
       });
     }
   }

@@ -88,12 +88,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  void _preencherDemonstracao() {
-    _emailController.text = AuthService.emailDemo;
-    _senhaController.text = AuthService.senhaDemo;
-    setState(() => _erro = null);
-  }
-
   Future<void> _abrirCadastro() async {
     final emailCadastrado = await Navigator.of(
       context,
@@ -232,8 +226,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 12),
                       TextButton(
-                        onPressed: _carregando ? null : _preencherDemonstracao,
-                        child: const Text('Usar acesso de demonstração'),
+                        onPressed: _carregando
+                            ? null
+                            : () => Navigator.of(context).pushReplacement(
+                                MaterialPageRoute(
+                                  builder: (_) => const HomeScreen(),
+                                ),
+                              ),
+                        child: const Text('Continuar sem entrar'),
                       ),
                       const SizedBox(height: 8),
                       Row(

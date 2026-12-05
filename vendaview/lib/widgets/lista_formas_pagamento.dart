@@ -4,8 +4,13 @@ import '../utils/formatadores.dart';
 
 class ListaFormasPagamento extends StatelessWidget {
   final Map<String, double> porForma;
+  final bool mostrarValores;
 
-  const ListaFormasPagamento({super.key, required this.porForma});
+  const ListaFormasPagamento({
+    super.key,
+    required this.porForma,
+    this.mostrarValores = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +35,11 @@ class ListaFormasPagamento extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(child: Text(forma.key)),
-                    Text(
-                      Formatadores.moeda(forma.value),
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
+                    if (mostrarValores)
+                      Text(
+                        Formatadores.moeda(forma.value),
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
                   ],
                 ),
                 const SizedBox(height: 6),

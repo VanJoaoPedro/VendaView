@@ -42,7 +42,7 @@ def resumo_publico():
     }
 
 @app.get("/resumo")
-def resumo():
+def resumo(_usuario: dict = Depends(usuario_logado)):
     """Tudo o que o painel do usuário logado mostra."""
     totais = consultar(
         """
@@ -112,6 +112,7 @@ def resumo():
 def listar_transacoes(
     pagina: int = Query(1, ge=1),
     tamanho: int = Query(20, ge=1, le=100),
+    _usuario: dict = Depends(usuario_logado),
 ):
 
     total = consultar("SELECT COUNT(*) AS n FROM transacoes")[0]["n"]
