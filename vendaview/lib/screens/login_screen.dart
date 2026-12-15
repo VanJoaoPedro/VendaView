@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../utils/validadores.dart';
 import 'cadastro_screen.dart';
 
 import '../services/auth_service.dart';
@@ -236,8 +235,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: const Text('Continuar sem entrar'),
                       ),
                       const SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
                             'Ainda não tem conta?',

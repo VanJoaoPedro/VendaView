@@ -24,6 +24,21 @@ class Formatadores {
 
   static String porcentagem(double valor) =>
       '${valor.toStringAsFixed(1).replaceAll('.', ',')}%';
+  static String _dois(int n) => n.toString().padLeft(2, '0');
+
+  static String data(DateTime d) =>
+      '${_dois(d.day)}/${_dois(d.month)}/${d.year}';
+
+  static String dataHora(DateTime d) =>
+      '${data(d)} às ${_dois(d.hour)}:${_dois(d.minute)}';
+
+  static double? lerValor(String texto) {
+    var t = texto.trim().replaceAll('R\$', '').replaceAll(' ', '');
+    if (t.contains(',') || RegExp(r'^\d{1,3}(\.\d{3})+$').hasMatch(t)) {
+      t = t.replaceAll('.', '').replaceAll(',', '.');
+    }
+    return double.tryParse(t);
+  }
 
   static String mes(DateTime data) => _meses[data.month - 1];
 

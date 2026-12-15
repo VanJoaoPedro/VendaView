@@ -5,6 +5,7 @@ import '../services/auth_service.dart';
 import '../services/transacao_service.dart';
 import '../utils/formatadores.dart';
 import '../widgets/card_indicador.dart';
+import '../widgets/card_meta.dart';
 import '../widgets/card_saldo.dart';
 import '../widgets/graficos_despesas.dart';
 import '../widgets/grafico_fluxo_caixa.dart';
@@ -43,7 +44,10 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Busca os dados de novo no servidor.
   void _recarregar() {
     if (!mounted) return;
-    setState(() => _futuroResumo = _servico.carregarResumo());
+    final novaBusca = _servico.carregarResumo();
+    setState(() {
+      _futuroResumo = novaBusca;
+    });
   }
 
   @override
@@ -169,6 +173,9 @@ class _Dashboard extends StatelessWidget {
       const SizedBox(height: 12),
       CardSaldo(saldo: resumo.saldo, margem: resumo.margem, periodo: periodo),
       const SizedBox(height: 16),
+      // Só do usuário logado: meta mensal e contadores de atividade.
+      CardMeta(porMes: resumo.porMes),
+      const SizedBox(height: 16),
       CardIndicador(
         icone: Icons.arrow_upward,
         titulo: 'Despesas',
@@ -189,7 +196,7 @@ class _Dashboard extends StatelessWidget {
         onPressed: () => Navigator.of(context)
             .push(MaterialPageRoute(builder: (_) => const TransacoesScreen())),
         icon: const Icon(Icons.list_alt),
-        label: const Text('Ver todas as transações'),
+        label: const Text('Transações: conferir e anotar'),
       ),
       const SizedBox(height: 24),
       SecaoGrafico(
@@ -293,6 +300,8 @@ class _CardBloqueado extends StatelessWidget {
           item('Despesas por categoria'),
           item('Valores em R\$ por forma de pagamento'),
           item('Lista de todas as transações'),
+          item('Conferir transações e escrever anotações'),
+          item('Meta de faturamento mensal'),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: () => _abrirLogin(context),

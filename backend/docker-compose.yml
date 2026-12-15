@@ -28,7 +28,7 @@ services:
       DB_USER: vendaview
       DB_PASSWORD: vendaview123
       DB_NAME: vendaview
-      JWT_SEGREDO: vendaview-segredo-trabalho-ifba   # o MESMO nos dois serviços
+      JWT_SEGREDO: vendaview-segredo-trabalho-ifba   # o MESMO nos três serviços
     ports:
       - "8001:8000"
     depends_on:
@@ -44,9 +44,25 @@ services:
       DB_USER: vendaview
       DB_PASSWORD: vendaview123
       DB_NAME: vendaview
-      JWT_SEGREDO: vendaview-segredo-trabalho-ifba   # o MESMO nos dois serviços
+      JWT_SEGREDO: vendaview-segredo-trabalho-ifba   # o MESMO nos três serviços
     ports:
       - "8002:8000"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+  interacoes:
+    build: ./servico_interacoes
+    container_name: vendaview-interacoes
+    environment:
+      DB_HOST: banco
+      DB_PORT: 3306
+      DB_USER: vendaview
+      DB_PASSWORD: vendaview123
+      DB_NAME: vendaview
+      JWT_SEGREDO: vendaview-segredo-trabalho-ifba   # o MESMO nos três serviços
+    ports:
+      - "8003:8000"
     depends_on:
       banco:
         condition: service_healthy

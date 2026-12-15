@@ -49,7 +49,7 @@ def cadastrar(dados: Cadastro):
 @app.post("/login")
 def login(dados: Login):
     linhas = consultar(
-        "SELECT nome, loja, email, senha_hash FROM usuarios WHERE email = %s",
+        "SELECT id, nome, loja, email, senha_hash FROM usuarios WHERE email = %s",
         (dados.email.strip().lower(),),
     )
     if not linhas or not senha_confere(dados.senha, linhas[0]["senha_hash"]):

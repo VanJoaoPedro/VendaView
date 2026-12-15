@@ -16,6 +16,7 @@ def conectar():
 
 
 def consultar(sql, parametros=None):
+    """SELECT: devolve as linhas como lista de dicionários."""
     conexao = conectar()
     try:
         with conexao.cursor() as cursor:
@@ -26,10 +27,12 @@ def consultar(sql, parametros=None):
 
 
 def executar(sql, parametros=None):
+    """INSERT / UPDATE / DELETE: grava e devolve quantas linhas foram afetadas."""
     conexao = conectar()
     try:
         with conexao.cursor() as cursor:
-            cursor.execute(sql, parametros)
+            afetadas = cursor.execute(sql, parametros)
         conexao.commit()
+        return afetadas
     finally:
         conexao.close()

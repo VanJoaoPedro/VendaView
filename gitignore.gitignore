@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Ambientes e segredos locais
+.venv/
+venv/
+.env
+
+# IDEs e sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Vídeos (o vídeo vai por link, não no repositório)
+*.mp4
+*.mov
+*.mkv

@@ -23,6 +23,7 @@ def gerar_token(usuario: dict) -> str:
     agora = datetime.now(timezone.utc)
     dados = {
         "sub": usuario["email"],
+        "uid": usuario["id"],  # usado pelo serviço de interações
         "nome": usuario["nome"],
         "loja": usuario["loja"],
         "iat": agora,

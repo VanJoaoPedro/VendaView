@@ -17,6 +17,10 @@ class Api {
     'API_TRANSACOES',
     defaultValue: 'http://$_host:8002',
   );
+  static const interacoes = String.fromEnvironment(
+    'API_INTERACOES',
+    defaultValue: 'http://$_host:8003',
+  );
 
   static const limiteTempo = Duration(seconds: 10);
 }
