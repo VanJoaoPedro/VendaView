@@ -168,3 +168,5 @@ vendaview/                    app Flutter
   lib/widgets/                cards e gráficos
 Extracao_e_tratamento_dados_py/  tratamento dos dados da Olist (Jupyter)
 ```
+
+🎥 **Vídeo de apresentação:** https://youtu.be/9-Mi38vw2WY
